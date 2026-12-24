@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>CK / 重庆城市科技学院 · 巴南校区</title>
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <header>
+      <i>CK</i>
+      <div><small>重庆城市科技学院　/　巴南校区</small><strong id="location">校门广场</strong></div>
+    </header>
+    <nav>
+      <button id="view"><span>切换第一人称</span> <kbd>V</kbd></button>
+      <button id="reset">回到校门 <kbd>R</kbd></button
+      ><button id="mode"><span>校园鸟瞰</span> <kbd>M</kbd></button>
+    </nav>
+    <output id="action"></output>
+    <div id="pins"></div>
+    <button id="radar" aria-label="查看全校"><canvas width="360" height="360"></canvas></button>
+    <footer id="guide">
+      <kbd>W A S D</kbd> 移动　<kbd>Shift</kbd> 奔跑　<kbd>空格</kbd> 跳跃　<kbd id="mouse"></kbd>　<kbd
+        >滚轮</kbd
+      >
+      远近　<kbd>H</kbd> 隐藏界面
+    </footer>
+    <footer id="tip">点击地标前往　 /　 数字键 1 – 7 快速切换</footer>
+    <p hidden>无法启动 WebGL 2，请用开启硬件加速的桌面浏览器打开。</p>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
