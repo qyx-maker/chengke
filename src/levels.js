@@ -1,17 +1,18 @@
+import { rearGrade } from './roads.js'
 import { bendHeight } from './bend.js'
 import { rise } from './stairs.js'
 // Rectangles are ordered top down. Stair cutouts override the base slabs.
 export const slabs = [
   [-153, -107, -28, 21, 14],
-  [-86, -52, -141, -40, 18],
-  [-44, -10, -141, -40, 18],
-  [-52, -44, -141, -52, 18],
+  [-86, -52, -125, -40, 18],
+  [-44, -10, -125, -40, 18],
+  [-52, -44, -125, -52, 18],
   [-86, -10, -52, 36, 14],
   [-86, -16.5, 36, 78, 14],
   [-86, -40, 78, 84, 14],
-  [-10, 7, -141, 8, 18],
+  [-10, 7, -125, 8, 18],
   [-10, 7, 8, 36, 14],
-  [7, 190, -141, 36, 22],
+  [7, 190, -125, 36, 22],
   [-104, -96, -106, 0, 11],
   [-121, -104, -38, -29, 11],
 ]
@@ -38,6 +39,7 @@ export const climbs = [
   direction: dx || dz,
 }))
 export function grade(x, z) {
+  if (z <= -125) return rearGrade(x, z)
   const road = bendHeight(x, z)
   if (road !== null) return road
 

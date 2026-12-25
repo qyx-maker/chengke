@@ -18,3 +18,5 @@ src/residences.js 共用楼位与入口 ID，编号看楼名。src/food-route.js
 src/bend.js 以弧长生成四层弯道和相切直道，bendPoint、bendHeight 同步雷达、网格和行走高度。庭院与连廊之间保持平层。首组梯止于商户上方的平台。正门左侧从 approach.js 接入 district.js 的图书馆侧路。
 
 src/courtyard.js 使用绝对标高，维护双风车路、凉棚、大提琴花台和雷达路径。大提琴 GLB 仍由 assets.js 加载。平台与庭院在 z=36 交界，变更时同时检查 dining.js 与 levels.js。
+
+src/roads.js 的折线由道路模型和雷达共用，后排缓坡通过 rearGrade 与 levels.js 对齐。路网测试按 0.2 米以内步长双向调用 stepTo。场景单位为近似米，人物原模型约 1.95 米，按 0.86 倍显示，眼高 1.43 米。商业街入口梁下约 3.46 米，首组步梯宽约 6 米，后两组各约 5 米。均为灰盒值。

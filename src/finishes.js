@@ -68,6 +68,7 @@ export function planting({ box, tree, shape, crown, random, walls, sign }) {
     for (let k = 0; k < 4; k++) {
       const x = -171 + j * 12 + random() * 4,
         z = 43 + k * 9 + random() * 4
+      if (z < 54 && x > -164) continue
       tree(x, z, 1.3)
       for (let n = 0; n < 9; n++)
         shape(
@@ -89,7 +90,7 @@ export function planting({ box, tree, shape, crown, random, walls, sign }) {
   // Dense bands of burgundy groundcover and tall trees in the garden.
   for (const s of [-1, 1]) {
     for (let j = 0; j < 4; j++) {
-      const x = -47 + s * 8.3,
+      const x = s < 0 ? -66 : -18,
         z = [12, 18, 28, 35][j]
       box(x, 14.18, z, 5, 0.3, 5, 0x978d79)
       for (let k = 0; k < 35; k++) {
@@ -106,10 +107,10 @@ export function planting({ box, tree, shape, crown, random, walls, sign }) {
         )
       }
     }
-    for (const z of [10, 31]) bench(-47 + s * 17, z, 14)
+    for (const z of [10, 31]) bench(s < 0 ? -68 : -21, z, 14)
   }
   for (const z of [48, 60, 72]) {
-    bench(-5.2, z + 3.55)
+    if (z !== 72) bench(-5.2, z + 3.55)
     for (let i = 0; i < 55; i++)
       shape(
         crown,

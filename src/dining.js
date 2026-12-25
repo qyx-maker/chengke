@@ -7,28 +7,28 @@ export const streetShops = [
   [59.5, '茶百道', 0x1879ad],
   [52.5, '电脑维修', 0x324562],
 ]
-export const lift = { x: 45, z: 61 }
+export const lift = { x: 45, z: 65 }
 export const nearLift = (x, z) => Math.abs(x - lift.x) < 1.85 && Math.abs(z - lift.z) < 1.85
-export const hall = (x, z) => x >= 25 && x <= 113 && z >= 36 && z <= 76
+export const hall = (x, z) => x >= 25 && x <= 113 && (x < 64 ? z >= 40 && z <= 80 : z >= 36 && z <= 76)
 // External landings are separate from the two dining rooms.
 const decks = [
   [-16.5, 25, 75, 81.5, 14],
   [-16.5, 25, 37, 44, 14],
   [-16.5, 7, 36, 37, 14],
-  [-16.5, -10, 44, 75, 14],
+  [-16.5, -12, 44, 75, 14],
   // The commercial flight ends on the west edge of a shop-roof plaza.
   [0, 25, 44, 54, 14],
-  [7, 25, 54, 56, 14],
-  [10, 25, 56, 75, 14],
-  [12, 25, 69, 81, 18],
-  [18, 25, 37, 69, 18],
-  [17, 25, 36, 41, 22],
-  [25, 36, 76, 81, 18],
-  [25, 53, 36, 76, 14],
-  [59, 64, 36, 76, 14],
-  [53, 59, 36, 52, 14],
-  [53, 59, 68, 76, 14],
-  [25, 64, 36, 76, 18],
+  [8.8, 25, 54, 56, 14],
+  [9.6, 25, 56, 75, 14],
+  [10, 25, 72, 85, 18],
+  [17.5, 25, 37, 72, 18],
+  [17, 25, 36, 49, 22],
+  [25, 36, 80, 85, 18],
+  [25, 53, 40, 80, 14],
+  [59, 64, 40, 80, 14],
+  [53, 59, 40, 56, 14],
+  [53, 59, 72, 80, 14],
+  [25, 64, 40, 80, 18],
   [74, 113, 36, 76, 14],
 ]
 export const bridge = (x, z) => decks.some(([a, b, c, d]) => x >= a && x <= b && z >= c && z <= d)
@@ -44,8 +44,8 @@ export function beltDirection(x, z, y) {
 }
 export function diningHeight(x, z, prev = 10) {
   if (x >= 64 && x <= 74 && z >= 36 && z <= 76) return 10 + rise(74 - z, 20) + rise(52 - z, 16, 8)
-  if (z < 36 || z > 81.5 || x < -16.5 || x > 113) return null
-  if (x >= 53 && x <= 59 && z >= 52 && z <= 68 && prev < 16) return 10 + rise(68 - z, 16)
+  if (z < 36 || z > 85 || x < -16.5 || x > 113) return null
+  if (x >= 53 && x <= 59 && z >= 56 && z <= 72 && prev < 16) return 10 + rise(72 - z, 16)
   let floor = 10
   const take = (h) => {
     if (Math.abs(prev - h) < Math.abs(prev - floor)) floor = h
@@ -104,76 +104,82 @@ export function dining({ box, sign, walls }) {
   }
   for (const z of [48, 56, 64, 72]) {
     for (const x of [-13, 22, 34, 49, 61, 85, 103]) {
-      box(x, 13.42, z, 3.7, 0.08, 0.16, 0xfff5d7)
-      box(x, 13.38, z, 3.6, 0.035, 0.12, 0xfff5d7)
+      box(x, 13.6, z, 3.7, 0.08, 0.16, 0xfff5d7)
+      box(x, 13.56, z, 3.6, 0.035, 0.12, 0xfff5d7)
     }
   }
   // The lower arcade runs inward from the gate beside the first stair.
   shop(-16.08, 44, 7.6, '理发', 0x363b42, Math.PI / 2)
   const corner = 0xc52a37
   for (const [z, name, color] of streetShops) {
-    shop(10, z, 6.8, name, color, -Math.PI / 2)
-    box(13.5, 11.75, z, 6.8, 3.5, 7, 0x595e63)
-    walls.push([13.5, z, 6.8, 7, 9, 13.56])
+    // Opposing corner storefronts. Leave unconfirmed units unsigned.
+    shop(-13.3, z, 6.8, z === 73.5 ? '瑞幸咖啡' : '', z === 73.5 ? 0x174da4 : 0x4b625e, Math.PI / 2)
+    box(-14.9, 11.75, z, 3.2, 3.5, 7, 0x595e63)
+    walls.push([-14.9, z, 3.2, 7, 9, 13.56])
+    shop(11.5, z, 6.8, name, color, -Math.PI / 2)
+    box(14.25, 11.75, z, 5.5, 3.5, 7, 0x595e63)
+    walls.push([14.25, z, 5.5, 7, 9, 13.56])
   }
-  shop(13.5, 77, 7, '蜜雪冰城', corner)
+  shop(-14.9, 77, 3.2, '瑞幸咖啡', 0x174da4)
+  shop(14.25, 77, 5.5, '蜜雪冰城', corner)
   // Two vendors to the left of the recessed lower entrance.
-  shop(18, 39, 3.8, '', 0x43677c, -Math.PI / 2, 4)
-  shop(18, 43, 3.8, '', 0x427357, -Math.PI / 2, 4)
-  box(17.6, 17.28, 45, 1.15, 0.98, 11.6, 0x927046)
-  sign('汇 百 味     休闲餐厅', 17, 17.25, 45, 9, 0.86, '#fff8df', -Math.PI / 2)
-  for (const z of [45.4, 50.6]) {
+  shop(18, 42, 3.8, '', 0x43677c, -Math.PI / 2, 4)
+  shop(18, 46, 3.8, '', 0x427357, -Math.PI / 2, 4)
+  box(17.6, 17.28, 48, 1.15, 0.98, 15.6, 0x927046)
+  sign('汇 百 味     休闲餐厅', 17, 17.25, 48, 12, 0.86, '#fff8df', -Math.PI / 2)
+  for (const z of [48.35, 55.65]) {
     box(18, 15.45, z, 0.3, 2.9, 0.76, glass)
     walls.push([18, z, 0.3, 0.76, 14, 17])
   }
-  box(21.5, 15.84, 51, 7, 3.68, 0.25, glass)
-  walls.push([21.5, 51, 7, 0.25, 14, 17.8])
-  box(21.5, 14.035, 48, 7, 0.07, 4, 0x90443e)
 
-  for (const x of [29, 34, 39, 44, 49, 54, 59, 63, 76, 83, 90, 97, 104, 111]) column(x, 75)
-  for (const x of [30, 49, 62, 77, 109]) for (const z of [40, 55]) column(x, z)
+  box(21.5, 14.035, 52, 7, 0.07, 6.8, 0x90443e)
+
+  for (const x of [29, 34, 39, 44, 49, 54, 59, 63, 76, 83, 90, 97, 104, 111])
+    column(x, x < 64 ? 79 : 75)
+  for (const x of [30, 49, 62, 77, 109]) for (const z of [40, 55]) column(x, x < 64 ? z + 4 : z)
   for (const [x, w] of [
     [42, 11],
     [56, 14],
     [92, 31],
   ]) {
-    box(x, 11.8, 41, w, 3.6, 10, 0x777572)
-    walls.push([x, 41, w, 10, 9, 13.95])
+    box(x, 11.8, x < 64 ? 45 : 41, w, 3.6, 10, 0x777572)
+    walls.push([x, x < 64 ? 45 : 41, w, 10, 9, 13.95])
   }
-  shop(42, 46, 11, '快递站', 0x376799)
-  shop(56, 46, 14, '大超市', 0x3b795a)
+  shop(42, 50, 11, '快递站', 0x376799)
+  shop(56, 50, 14, '大超市', 0x3b795a)
   // Open gallery above the commercial street.
   for (const [a, b, c, d, y] of decks) {
-    box((a + b) / 2, y - 0.19, (c + d) / 2, b - a, 0.38, d - c, stone)
-    box((a + b) / 2, y - 0.41, (c + d) / 2, b - a - 0.12, 0.06, d - c - 0.12, 0xbab09e)
+    box((a + b) / 2, y - 0.12, (c + d) / 2, b - a, 0.24, d - c, stone)
+    box((a + b) / 2, y - 0.255, (c + d) / 2, b - a - 0.12, 0.06, d - c - 0.12, 0xbab09e)
   }
   // Gate-side colonnade. Upper ring remains clear over the entrance below.
   for (const x of [-15, -12, -9, 15, 18, 21, 24]) {
     column(x, 81)
     box(x, 13.34, 81, 1.14, 0.42, 1.1, stone)
   }
-  for (const x of [-13.2]) box(x, 14.012, 59.5, 0.22, 0.024, 31, 0xb7a991)
+  for (const x of [-14.25]) box(x, 14.012, 59.5, 0.22, 0.024, 31, 0xb7a991)
   for (const z of [75.6, 80.8]) box(4.25, 14.012, z, 41, 0.024, 0.22, 0xb7a991)
-  rail(-10, 59.5, 31)
+  rail(-12, 59.5, 31)
   rail(0, 49, 10)
-  rail(0.5, 54, 1, true)
-  rail(7, 55, 2)
-  rail(8.5, 56, 3, true)
-  rail(10, 65.5, 19)
-  rail(0, 75, 20, true)
+  rail(0.4, 54, 0.8, true)
+
+  rail(8.8, 55, 2)
+  rail(9.2, 56, 0.8, true)
+  rail(9.6, 65.5, 19)
+  rail(-1.2, 75, 21.6, true)
   rail(4.25, 81.45, 41, true)
-  rail(-5, 44, 10, true)
+  rail(-6, 44, 12, true)
   for (const [x, z, w, d] of [
-    [12, 75, 0, 12],
-    [36, 78.5, 0, 5],
-    [24, 81, 24, 0],
+    [10, 78.5, 0, 13],
+    [36, 82.5, 0, 5],
+    [23, 85, 26, 0],
   ]) {
     box(x, 19, z, w || 0.08, 0.09, d || 0.08, steel)
     for (let i = 0; i <= w + d; i++)
       box(x + (w ? i - w / 2 : 0), 18.5, z + (d ? i - d / 2 : 0), 0.05, 1, 0.05, steel)
     walls.push([x, z, w || 0.08, d || 0.08, 18, 19.1])
   }
-  for (const z of [72, 79]) column(17.5, z, 8)
+  for (const z of [76, 83]) column(17.5, z, 8)
   // The projecting wing sits over the two vendors. The upper landing is recessed.
   box(24.65, 19.82, 44, 0.24, 3.62, 13.7, 0x777676)
   for (const z of [38.6, 42.6, 46.6, 49.6]) {
@@ -194,14 +200,14 @@ export function dining({ box, sign, walls }) {
     box(x, 24, 37, 1.3, 4, 0.2, glass)
     walls.push([x, 37, 1.3, 0.2, 22, 26])
   }
-  for (const z of [37, 39, 41]) box(17, 22.5, z, 0.06, 1, 0.06, steel)
-  box(17, 23, 38.5, 0.08, 0.08, 5, steel)
+  for (const z of [37, 39, 41, 43, 45, 47, 49]) box(17, 22.5, z, 0.06, 1, 0.06, steel)
+  box(17, 23, 42.5, 0.08, 0.08, 13, steel)
   for (const x of [-14, -10, -6, 6, 12, 18, 24]) {
     if (x !== 12 && x !== 18 && x !== 24) column(x, 79)
     if (x !== 18 && x !== 24) column(x === -6 ? -3 : x === -10 ? -12.6 : x, 38)
   }
   for (const z of [48, 56, 64, 72]) {
-    column(-10.5, z)
+    column(-13.3, z)
     if (z === 48) column(1.25, z)
     if (z !== 48) column(18, z)
   }
@@ -209,16 +215,16 @@ export function dining({ box, sign, walls }) {
     box(x, 11.77, 81.5, 0.68, 3.54, 1.3, bronze)
     walls.push([x, 81.5, 0.68, 1.3, 9, 13.7])
   }
-  box(0, 13.55, 81.5, 11.7, 0.76, 1.32, bronze)
-  sign('厚德　博学　求是　创新', 0, 13.56, 82.19, 9, 0.57, '#ffead0')
-  stair(box, { x: 56, y: 10, z: 68, length: 16, width: 6 })
+  box(0, 13.72, 81.5, 11.7, 0.52, 1.32, bronze)
+  sign('厚德　博学　求是　创新', 0, 13.72, 82.19, 9, 0.44, '#ffead0')
+  stair(box, { x: 56, y: 10, z: 72, length: 16, width: 6 })
   stair(box, { x: 69, y: 10, z: 74, length: 20, width: 10 })
   box(69, 13.8, 53, 10, 0.4, 2, stone)
   stair(box, { x: 69, y: 14, z: 52, length: 16, width: 10, height: 8 })
   for (const b of banks) {
     const x = b.belt
     const mid = b.start + (b.dir * b.length) / 2
-    stair(box, { x: b.steps, y: b.y, z: b.start, direction: b.dir, length: b.length, width: 4 })
+    stair(box, { x: b.steps, y: b.y, z: b.start, direction: b.dir, length: b.length, width: b.width })
     const tilt = -b.dir * Math.atan(4 / b.length)
     const span = Math.hypot(b.length, 4)
     box(x, b.y + 1.67, mid, 2, 0.22, span, steel, 0, tilt)
@@ -242,24 +248,25 @@ export function dining({ box, sign, walls }) {
       box(x, b.y + 4 * t + 0.02, b.start + b.dir * t * b.length, 2, 0.06, 0.68, steel)
   }
   for (const x of [43, 47]) {
-    box(x, 14, 60.85, 0.11, 8, 3.7, steel)
-    walls.push([x, 60.85, 0.11, 3.7])
+    box(x, 14, 64.85, 0.11, 8, 3.7, steel)
+    walls.push([x, 64.85, 0.11, 3.7])
   }
   for (const y of [10, 14]) {
-    box(45, y + 1.8, 59, 4, 3.6, 0.3, steel)
-    for (const x of [44.28, 45.72]) box(x, y + 1.45, 59.2, 1.4, 2.9, 0.09, 0xadb7b9)
-    sign('电梯  ' + (y === 10 ? '1F' : '2F'), 45, y + 3.25, 59.18, 3, 0.48, 'white')
+    box(45, y + 1.8, 63, 4, 3.6, 0.3, steel)
+    for (const x of [44.28, 45.72]) box(x, y + 1.45, 63.2, 1.4, 2.9, 0.09, 0xadb7b9)
+    sign('电梯  ' + (y === 10 ? '1F' : '2F'), 45, y + 3.25, 63.18, 3, 0.48, 'white')
   }
-  walls.push([45, 59, 4, 0.5])
+  walls.push([45, 63, 4, 0.5])
   // Recessed dining pavilion and separate sports hall flank the through stairs.
   for (const [x, w, title] of [
     [44.5, 39, '学生食堂'],
     [93.5, 39, '艺体中心'],
   ]) {
     const food = x < 64
+    const center = food ? 60 : 56
     const roof = food ? 27.5 : 24
     const bands = food ? [17.7, 22.25, roof] : [17.7, 21.4, roof]
-    for (const z of [36.5, 75.5]) {
+    for (const z of [center - 19.5, center + 19.5]) {
       const sections =
         food && z > 70
           ? [
@@ -274,8 +281,8 @@ export function dining({ box, sign, walls }) {
         for (let k = a; k <= b; k += 2) box(k, (low + roof) / 2, z, 0.14, roof - low, 0.62, steel)
       }
       if (food && z > 70) {
-        box(30.5, 16, 75.5, 7, 4, 0.35, glass)
-        walls.push([30.5, 75.5, 7, 0.35, 14, 17.99])
+        box(30.5, 16, z, 7, 4, 0.35, glass)
+        walls.push([30.5, z, 7, 0.35, 14, 17.99])
       }
       for (const h of bands) box(x, h, z, w + 0.9, 0.84, 1.5, stone)
     }
@@ -283,12 +290,12 @@ export function dining({ box, sign, walls }) {
       const edge = x + (side * w) / 2
       if (edge === 25) {
         for (const [y, door, name] of [
-          [14, 48, ''],
-          [18, 60, '北 山 苑    美食餐厅'],
+          [14, 52, ''],
+          [18, 64, '北 山 苑    美食餐厅'],
         ]) {
           for (const [a, b] of [
-            [36, door - 3],
-            [door + 3, 76],
+            [40, door - 4],
+            [door + 4, 80],
           ]) {
             box(edge, y + 1.8, (a + b) / 2, 0.38, 3.6, b - a, glass)
             walls.push([edge, (a + b) / 2, 0.38, b - a, y - 0.01, y + 3.6])
@@ -297,36 +304,44 @@ export function dining({ box, sign, walls }) {
           if (!name) continue
           box(24.45, y + 3.32, door, 1.5, 0.95, 13, 0xb7a68a)
           for (const side of [-1, 1]) {
-            box(24.98, y + 1.5, door + side * 2.52, 0.19, 3, 0.94, glass)
-            box(24.8, y + 1.5, door + side * 2, 0.13, 3, 0.095, steel)
-            walls.push([25, door + side * 2.52, 0.2, 0.94, y, y + 3])
+            box(24.98, y + 1.5, door + side * 3.52, 0.19, 3, 0.94, glass)
+            box(24.8, y + 1.5, door + side * 3, 0.13, 3, 0.095, steel)
+            walls.push([25, door + side * 3.52, 0.2, 0.94, y, y + 3])
           }
           sign(name, 23.66, y + 3.34, door, 10, 0.9, '#fff8e6', -Math.PI / 2)
         }
-        box(25, 24.5, 56, 0.4, 6.2, 40, 0x626a70)
-        for (let k = 39; k <= 74; k += 4) {
+        box(25, 24.5, center, 0.4, 6.2, 40, 0x626a70)
+        for (let k = 43; k <= 78; k += 4) {
           box(24.75, 24.4, k, 0.14, 1.6, 2.3, glass)
           box(24.62, 24.4, k, 0.1, 1.6, 0.08, steel)
         }
-      } else box(edge, (17 + roof) / 2, 56, 0.45, roof - 17, 40, glass)
+      } else box(edge, (17 + roof) / 2, center, 0.45, roof - 17, 40, glass)
       for (const z of edge === 25 ? [44, 53, 68, 73] : [37, 46, 56, 60, 72, 74])
-        column(edge, z, roof - 10)
-      for (const h of bands) box(edge, h, 56, 1.4, 0.84, 40, stone)
+        column(edge, z + (food ? 4 : 0), roof - 10)
+      for (const h of bands) box(edge, h, center, 1.4, 0.84, 40, stone)
       if (edge !== 25)
-        sign(title, edge + side * 0.74, 17.7, 56, 6, 0.73, '#303e40', (side * Math.PI) / 2)
+        sign(title, edge + side * 0.74, 17.7, center, 6, 0.73, '#303e40', (side * Math.PI) / 2)
     }
-    box(x, roof, 56, w, 0.52, 39, x < 64 ? 0x70844e : 0xacb7bb)
-    box(x, roof - 0.32, 56, w, 0.14, 39, stone)
-    for (let z = 40; z <= 72; z += 4) {
+    box(x, roof, center, w, 0.52, 39, x < 64 ? 0x70844e : 0xacb7bb)
+    box(x, roof - 0.32, center, w, 0.14, 39, stone)
+    for (let z = center - 16; z <= center + 16; z += 4) {
       box(x, roof - 0.62, z, w, 0.44, 0.26, steel)
       box(x, roof - 0.88, z, w - 3, 0.075, 0.14, 0xfff3c8)
     }
     for (let i = -4; i <= 4; i++)
-      box(x + i * 0.7 - (food ? -10 : 11), (14 + roof) / 2, 76.47, 0.32, roof - 13.6, 0.35, bronze)
+      box(
+        x + i * 0.7 - (food ? -10 : 11),
+        (14 + roof) / 2,
+        center + 20.47,
+        0.32,
+        roof - 13.6,
+        0.35,
+        bronze,
+      )
   }
   // Dining benches, badminton nets, basketball key and fitness bars.
   for (const level of [14, 18])
-    for (const z of [48, 55, 70])
+    for (const z of [52, 59, 74])
       for (const x of [31, 37, 43, 49]) {
         if (x === 31) continue
         box(x, level + 0.78, z, 3, 0.12, 1.1, 0xbb8657)

@@ -2,8 +2,8 @@ import { residences } from './residences.js'
 // Coordinates in campus metres. A building can expose multiple independent entrances.
 export const entrances = [
   ['library.main', 'library', -47, 14, 42.5],
-  ['dining.lower', 'dining', 18, 14, 48],
-  ['dining.upper', 'dining', 25, 18, 60],
+  ['dining.lower', 'dining', 18, 14, 52],
+  ['dining.upper', 'dining', 25, 18, 64],
   ['qiushi.main', 'classroom', -47, 14, -17],
   ['houde.main', 'classroom', -128, 10, -47],
   ['boxue.main', 'classroom', -164, 10, -47],

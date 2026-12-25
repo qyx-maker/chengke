@@ -5,7 +5,7 @@ export async function loadLandmarks(scene, renderer) {
   const landmarks = [
     ['international', -47, 14, 60],
     ['gate', 0, 0, 131],
-    ['cello', -47, 14.18, 20],
+    ['cello', -54, 14.18, 31],
   ]
   await Promise.all(
     landmarks.map(async ([name, x, y, z]) => {
@@ -13,6 +13,10 @@ export async function loadLandmarks(scene, renderer) {
         import.meta.env.BASE_URL + 'models/' + name + '.glb',
       )
       object.position.set(x, y, z)
+      if (name === 'cello') {
+        object.scale.setScalar(0.47)
+        object.rotation.y = Math.PI
+      }
       object.traverse((child) => {
         if (child.isMesh) child.castShadow = child.receiveShadow = true
       })

@@ -19,12 +19,12 @@ export function follow(
   const dz = Math.cos(yaw) * Math.cos(pitch)
   const dy = Math.sin(pitch)
   if (first) {
-    const eye = pos.y + 1.65
+    const eye = pos.y + 1.43
     camera.position.set(pos.x, eye, pos.z)
     camera.lookAt(pos.x - dx, eye - dy, pos.z - dz)
     return false
   }
-  const target = pos.y + 1.53
+  const target = pos.y + 1.32
   let r = distance
   for (let t = 0.18; t < distance; t += 0.16) {
     const x = pos.x + dx * t,

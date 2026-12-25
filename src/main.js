@@ -9,6 +9,7 @@ import { mouseLook } from './systems/MouseLook.js'
 import * as T from 'three'
 import { campus } from './campus.js'
 import { player } from './player.js'
+import { roads } from './roads.js'
 import { blocks, paths, stepTo, surface, inLibrary, ground, clamp, stops } from './layout.js'
 
 const $ = (s) => document.querySelector(s)
@@ -191,6 +192,15 @@ function radar() {
     ctx.fillRect(x - w / 2, z - d / 2, w, d)
   }
   rect(0, 3, 380, 288, '#82a58a')
+  ctx.lineWidth = 7
+  ctx.strokeStyle = '#56636c'
+  ctx.lineCap = 'round'
+  ctx.lineJoin = 'round'
+  for (const line of roads) {
+    ctx.beginPath()
+    for (const [x, z] of line) ctx.lineTo(x, z)
+    ctx.stroke()
+  }
   for (const [x, z, w, d] of paths) rect(x, z, w, d, '#eee6d4')
   rect(0, 131, 15, 3, '#565f65')
   rect(0, 110, 10, 28, '#68904c')
@@ -303,7 +313,7 @@ function walk(dt) {
     pos,
     yaw,
     pitch,
-    inside ? Math.min(distance, 3.2) : distance,
+    inside ? Math.min(distance, 4.8) : distance,
     first,
     walls,
     elevator?.gate ? () => floor : surface,
@@ -313,18 +323,18 @@ function walk(dt) {
 }
 function locationName(x, z, height) {
   if (height === 14 && x >= -86 && x <= -70 && z >= 27.4 && z <= 37) return '二层 · 乘凉平台'
-  if (height === 14 && x >= -53 && x <= -41 && z >= 10 && z <= 38)
-    return Math.abs(z - 20) < 2.5 ? '二层 · 大提琴' : '二层 · 风车路'
+  if (height === 14 && Math.hypot(x + 54, z - 31) < 5) return '二层 · 大提琴'
+  if (height === 14 && x >= -42 && x <= -24 && z >= 10 && z <= 34) return '二层 · 风车路'
   if (atGateLift(x, z)) return '校门 · 玻璃电梯'
   if (x < -34.5 && z > 96 && z <= 142) return '正门左侧 · 进校坡道'
   if (x >= -106 && x <= -86 && z > 5 && z <= 96) return '图书馆左侧 · 校园路'
   if (x >= -153 && x <= -107 && z >= -28 && z <= 43) return '学术报告厅'
   if (z > 131 && x > -35 && x < 35) return '校门外'
   if (z > 96 && x >= -34.5 && x < 35) return x < -29 ? '玻璃电梯 · 步道' : '校门 · 大阶梯'
-  if (height > 10 && height < 14 && x >= 1 && x <= 7 && z >= 54 && z <= 66) return '商业街 · 上行梯'
-  if (height < 12 && x >= 0 && x <= 17 && z >= 47 && z <= 82) return '一层 · 商业街'
+  if (height > 10 && height < 14 && x >= 0 && x <= 8.8 && z >= 54 && z <= 66) return '商业街 · 上行梯'
+  if (height < 12 && x >= -16 && x <= 17 && z >= 47 && z <= 82) return '一层 · 商业街'
   if (height === 14 && x >= -16.5 && x <= 25 && z >= 75 && z <= 81.5) return '二层 · 图书馆—食堂连廊'
-  if (x >= 25 && x <= 36 && z >= 75 && z <= 81 && height === 18) return '三层 · 观景平台'
+  if (x >= 10 && x <= 36 && z >= 80 && z <= 85 && height === 18) return '三层 · 观景平台'
   if (height === 14 && x >= 0 && x < 11 && z >= 44 && z <= 54) return '二层 · 商业街上方平台'
   if (height < 12 && x > 17 && x < 36 && z >= 37 && z <= 76) return '一层 · 食堂架空层'
   if (z >= -40 && z <= 30.5 && x >= -11.5 && x < 7 && height > 18) return '敬慎楼 · 弯道'
@@ -344,7 +354,7 @@ function locationName(x, z, height) {
   }
   if (x >= 11 && x <= 25 && z >= 37 && z <= 61 && height >= 13.99 && height < 17.9)
     return '二层 · 汇百味'
-  if (x >= 7 && x <= 25 && z >= 36 && z <= 81 && height >= 17.9)
+  if (x >= 7 && x <= 25 && z >= 36 && z <= 85 && height >= 17.9)
     return height > 21.9 ? '四层 · 宿舍通道' : '三层 · 北山苑平台'
 
   if (x >= 35 && z >= 94) return x < 59 ? '篮球场' : '田径场'
@@ -368,6 +378,7 @@ renderer.setAnimationLoop((now) => {
   last = now
   if (!map) walk(dt)
   else avatar.root.visible = true
+  avatar.shadow.visible = avatar.root.visible
   const label = map ? '全校鸟瞰' : locationName(pos.x, pos.z, floor)
   if ($('#location').textContent !== label) $('#location').textContent = label
   sky.position.copy(camera.position)

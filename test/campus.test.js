@@ -99,8 +99,8 @@ test('upper courtyard wraps the library and connects to the gallery', () => {
     [-28, 81],
     [-82, 81, 14],
     [-82, 40.5],
-    [-12, 40.5],
-    [-12, 77],
+    [-14, 40.5],
+    [-14, 77],
     [0, 77, 14],
   ]
   travel(path, 10)
@@ -158,13 +158,13 @@ test('garden steps and gate to food court and track', () => {
   assert.equal(stepTo(35, 135, 0, walls), null)
 })
 test('shared stair and escalator access the same upper gallery over the shops', () => {
-  for (const x of [3, 6]) {
+  for (const x of [3, 7.8]) {
     const path = [
       [x, 76, 10],
       [x, 52, 14],
       [12, 52, 14],
-      [12, 48],
-      [28, 48, 14],
+
+      [28, 52, 14],
     ]
     travel(path, 10)
     travel(path.reverse(), 14)
@@ -192,11 +192,11 @@ test('shared stair and escalator access the same upper gallery over the shops', 
 test('under the dining room, pass through the ground floor and reach the internal stairs', () => {
   const path = [
     [42, 80, 10],
-    [42, 65, 10],
+    [42, 69, 10],
+    [45, 69, 10],
     [45, 65, 10],
-    [45, 61, 10],
-    [45, 70, 10],
-    [56, 70, 10],
+    [45, 74, 10],
+    [56, 74, 10],
     [56, 50, 14],
   ]
   travel(path, 10)
@@ -209,17 +209,17 @@ test('three flights reach two distinct dining doors then the dorm road', () => {
     [3, 76],
     [3, 52, 14],
     [12, 52],
-    [12, 48],
-    [28, 48, 14],
-    [16, 48],
-    [16, 71, 18],
-    [22, 71],
-    [22, 60],
-    [28, 60, 18],
-    [31, 60],
-    [31, 79, 18],
-    [31, 60],
-    [22, 60],
+
+    [28, 52, 14],
+    [16, 52],
+    [16, 74, 18],
+    [22, 74],
+    [22, 64],
+    [28, 64, 18],
+    [31, 64],
+    [31, 83, 18],
+    [31, 64],
+    [22, 64],
     [22, 39, 22],
     [22, 27, 22],
     [124, 27],
@@ -281,10 +281,10 @@ import { surface } from '../src/layout.js'
 test('steps next to the facade have level rest stops alongside the belts', () => {
   for (const offset of [-1, 0, 1]) {
     assert.equal(surface(3, 60 + offset), 12)
-    assert.equal(surface(6, 60 + offset), 12 - offset / 3)
-    assert.equal(surface(16, 63 + offset, 16), 16)
-    assert.equal(surface(22, 47 + offset, 20), 20)
-    assert.equal(surface(56, 60 + offset), 12)
+    assert.equal(surface(7.8, 60 + offset), 12 - offset / 3)
+    assert.equal(surface(16, 66 + offset, 16), 16)
+    assert.equal(surface(22, 55 + offset, 20), 20)
+    assert.equal(surface(56, 64 + offset), 12)
     assert.equal(surface(69, 64 + offset), 12)
     assert.equal(surface(-47 + offset, 57, 16), 16)
     assert.equal(surface(-47 + offset, 65, 20), 20)
@@ -294,8 +294,8 @@ test('steps next to the facade have level rest stops alongside the belts', () =>
 test('the right approach to the combined stair is open and the library side stays planted', () => {
   travel(
     [
-      [8, 77],
-      [8, 43, 10],
+      [10, 77],
+      [10, 43, 10],
     ],
     10,
   )
@@ -335,9 +335,9 @@ test('room extensions bind only near the correct floor and can be removed', () =
 })
 test('alternating escalators carry the player to the next landing', () => {
   for (const [x, z, y, d] of [
-    [6, 66, 10, -1],
-    [13, 57, 14, 1],
-    [19, 53, 18, -1],
+    [7.8, 66, 10, -1],
+    [11, 60, 14, 1],
+    [18.5, 61, 18, -1],
   ]) {
     let floor = y
     for (let i = 1; i < 120; i++) {
@@ -351,8 +351,8 @@ test('alternating escalators carry the player to the next landing', () => {
 
 test('both merchants, restaurant entrance and the gallery share a clear second-floor path', () => {
   const path = [
-    [28, 48],
-    [16, 48],
+    [28, 52],
+    [16, 52],
     [16, 40, 14],
     [0, 40, 14],
     [-12, 40, 14],
@@ -364,8 +364,8 @@ test('dining doors match the photo tiers and dormitories use confirmed names', (
   assert.deepEqual(
     entrances.filter((d) => d.kind === 'dining').map((d) => [d.x, d.y, d.z]),
     [
-      [18, 14, 48],
-      [25, 18, 60],
+      [18, 14, 52],
+      [25, 18, 64],
     ],
   )
   assert.deepEqual(
@@ -381,23 +381,23 @@ test('commercial street stays below Huibaiwei and turns into the parcel and supe
     ['蜜雪冰城', '绝味鸭脖', '茶百道', '电脑维修'],
   )
   const route = [
-    [8, 81],
-    [8, 78],
-    [8, 73.5, 10],
-    [8, 66.5, 10],
-    [8, 59.5, 10],
-    [8, 52.5, 10],
-    [8, 48],
+    [10, 81],
+    [10, 78],
+    [10, 73.5, 10],
+    [10, 66.5, 10],
+    [10, 59.5, 10],
+    [10, 52.5, 10],
+    [10, 48],
     [23, 48, 10],
     [23, 67, 10],
     [33, 67, 10],
-    [33, 48, 10],
-    [42, 48, 10],
-    [56, 48, 10],
+    [33, 52, 10],
+    [42, 52, 10],
+    [56, 52, 10],
   ]
   travel(route, 10)
   travel(route.reverse(), 10)
-  for (const [z] of streetShops) assert.equal(stepTo(10, z, 10, walls), null)
+  for (const [z] of streetShops) assert.equal(stepTo(11.5, z, 10, walls), null)
   assert.equal(stepTo(17, 48, 14, walls), 14)
   assert.equal(stepTo(17, 48, 10, walls), 10)
 })
@@ -411,8 +411,8 @@ test('gate-side bridge connects the library to Huibaiwei above a separate street
     [20, 78],
     [20, 54],
     [16, 54],
-    [16, 48],
-    [28, 48, 14],
+    [16, 52],
+    [28, 52, 14],
   ]
   travel(upper, 14)
   travel(upper.reverse(), 14)
@@ -447,8 +447,8 @@ test('the upper dining exit still reaches the gentle bend', () => {
   travel(path.reverse(), 18)
   travel(
     [
-      [-35, 30],
-      [-13, 30, 14],
+      [-35, 35],
+      [-13, 35, 14],
       [-13, 25, 14],
     ],
     14,
@@ -483,7 +483,7 @@ test('left entrance continues to the library flank and auditorium rest landing',
 })
 
 test('both pinwheel walks connect the commercial landing, cello, Qiushi and shaded overlook', () => {
-  for (const x of [-51, -43]) {
+  for (const x of [-39, -27]) {
     const path = [
       [3, 76],
       [3, 52, 14],
@@ -507,5 +507,87 @@ test('both pinwheel walks connect the commercial landing, cello, Qiushi and shad
   ]
   travel(cross, 14)
   travel(cross.reverse(), 14)
-  assert.equal(stepTo(-47, 20, 14, walls), null)
+  assert.equal(stepTo(-54, 31, 14, walls), null)
+})
+
+import { roads } from '../src/roads.js'
+test('every modelled road centre line can be walked in both directions', () => {
+  const failures = []
+  for (const route of roads)
+    for (const path of [route, [...route].reverse()]) {
+      try {
+        travel(path, path[0][2])
+      } catch (e) {
+        failures.push([path[0], e.message])
+      }
+    }
+  assert.deepEqual(failures, [])
+})
+test('parallel approaches to both dining doors and the commercial stair remain clear', () => {
+  for (const z of [-2, -1, 0, 1, 2]) {
+    travel(
+      [
+        [14, 52 + z],
+        [30, 52 + z, 14],
+      ],
+      14,
+    )
+    travel(
+      [
+        [21, 64 + z],
+        [30, 64 + z, 18],
+      ],
+      18,
+    )
+    travel(
+      [
+        [3.8 + z, 70],
+        [3.8 + z, 51, 14],
+      ],
+      10,
+    )
+  }
+  travel(
+    [
+      [-12, 76.6],
+      [10, 76.6, 10],
+    ],
+    10,
+  )
+  travel(
+    [
+      [-47, 40],
+      [-47, 8, 14],
+    ],
+    14,
+  )
+})
+
+test('continuous perimeter from the library side around the auditorium and back through the dorms', () => {
+  const loop = [
+    [-101, 88],
+    [-101, 48],
+    [-123, 48],
+    [-148, 35],
+    [-160, 23],
+    [-160, -37],
+    [-184, -37],
+    [-184, -120],
+    [-174, -131],
+    [-86, -131, 18],
+    [-10, -131],
+    [41, -131, 22],
+    [44, -131],
+    [117, -51],
+    [117, 27],
+    [22, 27, 22],
+    [22, 74, 18],
+    [15, 74],
+    [15, 52, 14],
+    [3, 52],
+    [3, 88, 10],
+    [-101, 88, 10],
+  ]
+  travel(loop, 10)
+  travel(loop.reverse(), 10)
 })

@@ -24,7 +24,7 @@
 
 推荐路线：
 
-- **校门与图书馆**：从校外直走，穿保安亭左侧闸机，左转乘玻璃电梯或上大台阶，过横路后左转上平台到图书馆。按 2 进入图书馆，向外走绕过大提琴可到求是楼。
+- **校门与图书馆**：从校外直走，穿保安亭左侧闸机，左转乘玻璃电梯或上大台阶，过横路后左转上平台到图书馆。按 2 进入图书馆，出门直行可到求是楼。面向国际大楼时，双风车道在左，临路休息平台在右。
 - **食堂与宿舍**：按 6 进入商业街，沿铺面往里走到食堂。上二层右转经平台到汇百味，靠操场的外梯上三层北山苑，再折返回四层宿舍路。按 5 到敬雅楼。
 - **后区教学区**：按 3 直达凹形庭院，绕过侧翼过马路上楼到男生宿舍；返回时向右下到马路，过街经花坛平台到下层教学楼。
 
@@ -51,7 +51,7 @@ npm run build
 - `src/layout.js`：地标、楼栋、走道、分层高度与碰撞基准。
 - `src/campus.js`：校园周边几何与道路；`src/levels.js`：平台与台阶的统一高度定义。
 - `src/stairs.js`、`src/dining.js`、`src/escalator.js`、`src/entrance.js`：梯段、食堂与商业街、扶梯、校门电梯。
-- `src/library.js`、`src/courtyard.js`、`src/district.js`、`src/residences.js`：图书馆中庭、庭院与风车路、后区路网、宿舍楼位。
+- `src/library.js`、`src/courtyard.js`、`src/roads.js`、`src/district.js`、`src/residences.js`：图书馆中庭、庭院与风车路、后区路网、宿舍楼位。
 - `src/assets.js` 与 `public/models/`：三处 GLB 模型；重建见 `docs/asset-pipeline.md`。
 - `src/player.js`：人物模型与动作；`src/systems/`：镜头与鼠标控制。
 - `src/main.js`：输入、视角、地图、主循环与房间入口注册。
@@ -65,7 +65,7 @@ npm run build
 - 没有实测总平图。比例、朝向、楼号、层数、台阶高差与地标相对位置均为估值，小地图上方代表进校方向。
 - 碰撞为简化模型，台阶按梯段与水平平台计算。适合测试空间感，不能用于现实导航。
 
-更多截图：[全景](docs/screenshots/structure.jpg) · [校外](docs/screenshots/spawn.jpg) · [玻璃电梯](docs/screenshots/gate-lift.jpg) · [食堂外梯](docs/screenshots/dining-new.jpg) · [后区](docs/screenshots/rear-new.jpg) · [教学连廊](docs/screenshots/skywalk.jpg) · [四层弯道](docs/screenshots/bend.jpg) · [正门左侧进校路线](docs/screenshots/west-route.jpg) · [学术报告厅步梯](docs/screenshots/auditorium.jpg) · [庭院俯视](docs/screenshots/garden-links.jpg) · [风车路](docs/screenshots/pinwheel.jpg) · [平台视野](docs/screenshots/overlook.jpg)
+[校内路网](docs/screenshots/network.jpg) · [报告厅两侧](docs/screenshots/hall-roads.jpg) · [商业街平台](docs/screenshots/plaza.jpg) · [瑞幸转角](docs/screenshots/luckin.jpg) · [全景](docs/screenshots/structure.jpg) · [校外](docs/screenshots/spawn.jpg) · [玻璃电梯](docs/screenshots/gate-lift.jpg) · [食堂外梯](docs/screenshots/dining-new.jpg) · [后区](docs/screenshots/rear-new.jpg) · [教学连廊](docs/screenshots/skywalk.jpg) · [四层弯道](docs/screenshots/bend.jpg) · [正门左侧进校路线](docs/screenshots/west-route.jpg) · [学术报告厅步梯](docs/screenshots/auditorium.jpg) · [庭院俯视](docs/screenshots/garden-links.jpg) · [风车路](docs/screenshots/pinwheel.jpg) · [平台视野](docs/screenshots/overlook.jpg)
 
 参考文档：[分层路线](docs/campus-layout.md) · [运行结构](docs/architecture.md) · [参考依据](docs/references.md) · [计划](docs/roadmap.md)
 

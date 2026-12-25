@@ -4,6 +4,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 export function player(scene) {
   const root = new T.Group(),
     body = new T.Group()
+  root.scale.setScalar(0.86)
   scene.add(root)
   root.add(body)
   const navy = 0x19243b,
@@ -12,7 +13,10 @@ export function player(scene) {
     hair = 0x2c2330,
     skin = 0xe59d70
   function part(parent, color, x, y, z, w, h, d, r = 0.03) {
-    const mesh = new T.Mesh(new RoundedBoxGeometry(w, h, d, 2, r), new T.MeshStandardMaterial({ color }))
+    const mesh = new T.Mesh(
+      new RoundedBoxGeometry(w, h, d, 2, r),
+      new T.MeshStandardMaterial({ color }),
+    )
     mesh.position.set(x, y, z)
     parent.add(mesh)
     return mesh
@@ -57,6 +61,7 @@ export function player(scene) {
   let phase = 0
   return {
     root,
+    shadow,
     animate(dt, speed, jump, floor) {
       phase += dt * (speed > 5 ? 13 : 9)
       body.position.y = speed

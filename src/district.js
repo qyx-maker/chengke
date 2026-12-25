@@ -1,3 +1,4 @@
+import { paveRoads } from './roads.js'
 import { bendMesh } from './bend.js'
 import { slabs, climbs, grade } from './levels.js'
 import { stair } from './stairs.js'
@@ -7,32 +8,9 @@ export function district({ scene, box, tree, walls, shape, crown, random }) {
   for (const [a, b, c, d, h] of slabs)
     box((a + b) / 2, (h + 10) / 2 - 0.01, (c + d) / 2, b - a, h - 10, d - c, stone)
   for (const a of climbs) stair(box, a)
-  const road = (x, z, w, d) => {
-    const y = grade(x, z)
-    box(x, y + 0.02, z, w, 0.04, d, 0x555e66)
-    for (let i = -Math.max(w, d) / 2 + 3; i < Math.max(w, d) / 2; i += 6)
-      box(
-        x + (w > d ? i : 0),
-        y + 0.05,
-        z + (w > d ? 0 : i),
-        w > d ? 3 : 0.11,
-        0.02,
-        w > d ? 0.11 : 3,
-        0xffe8aa,
-      )
-  }
-  road(-48, -35, 76, 7)
-  road(-48, -95, 8, 86)
-  road(83, -46, 8, 135)
-  road(47, -15, 7, 80)
-  road(64, -62, 114, 7)
-  road(-146, -37, 68, 8)
-  road(-2, -49, 16, 6)
-  road(98.5, 27, 183, 8)
+  paveRoads(box)
   bendMesh(scene, box)
   for (const z of [10, 16]) tree(-14, z, 0.91)
-  road(-100, -53, 8, 106)
-  road(-101, 50.5, 8, 91)
   // Library retaining wall and parking edge opposite the side entrance.
   box(-93, 10.03, 61, 8, 0.05, 45, 0xcac4b9)
   box(-96.6, 10.065, 61, 0.72, 0.03, 45, 0x518ab3)
@@ -55,9 +33,6 @@ export function district({ scene, box, tree, walls, shape, crown, random }) {
     for (const z of x === -119 ? [23] : [24, 33]) tree(x, z, 0.93)
   }
   for (const x of [-133, -127]) box(x, 14.012, 17, 5, 0.03, 7, 0xd6cebd)
-  road(180, -54, 7, 144)
-  road(98, -123, 180, 8)
-  road(-184, -52, 7, 176)
   function bed(x, z, w, d) {
     const y = grade(x, z)
     box(x, y + 0.22, z, w, 0.44, d, 0xf3ead9)
@@ -86,8 +61,18 @@ export function district({ scene, box, tree, walls, shape, crown, random }) {
   }
   for (const x of [15, 41, 53, 77, 89, 116, 132, 164, -83, -55, -41, -18, -178, -113]) {
     for (let z = x > 0 ? 17 : -57; z > -119; z -= 10) {
-      if (Math.abs(z + 62) <= 6) continue
-      box(x, grade(x, z) + 0.04, z, 4, 0.1, 8, 0x7d9e56)
+      if (
+        Math.abs(z + 62) <= 6 ||
+        Math.abs(z + 54) < 5 ||
+        Math.abs(z + 38) < 5 ||
+        Math.abs(z + 4) < 5 ||
+        x === 116 ||
+        x === -83 ||
+        x === -18 ||
+        (x > 40 && Math.abs(z - ((x - 44) * 80) / 73 + 131) < 8)
+      )
+        continue
+      box(x, grade(x, z) + 0.005, z, 4, 0.03, 8, 0x7d9e56)
       tree(x, z, 1.12)
     }
   }
@@ -98,7 +83,7 @@ export function district({ scene, box, tree, walls, shape, crown, random }) {
     [145, -45, 45, 110],
     [30, -42, 18, 22],
   ])
-    box(x, 22.025, z, w, 0.05, d, 0x89a95c)
+    box(x, 22.002, z, w, 0.02, d, 0x89a95c)
   // Upper terrace edge facing the pool, skywalk supported by the retaining wall.
   for (const [a, b] of [
     [25, 64],

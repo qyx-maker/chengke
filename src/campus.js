@@ -264,10 +264,6 @@ export function campus(scene) {
     for (let x = -186; x < width - 190; x += 6) box(x, 10.036, z, 3, 0.01, 0.12, white)
     for (const s of [-1, 1]) box(center, 10.04, z + s * 3.8, width, 0.02, 0.12, white)
   }
-  for (const x of [-184, 180]) {
-    box(x, 10.055, 62, 7, 0.025, 52, 0x59636b)
-    for (let z = 38; z < 88; z += 6) box(x, 10.073, z, 0.12, 0.01, 3, white)
-  }
   for (const z of [88]) {
     for (const x of [-82, -47, -23, -12, 0, 12, 34, 108])
       for (let i = -4; i <= 4; i++) box(x, 10.06, z + i * 0.8, 4, 0.02, 0.43, white)
